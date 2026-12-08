@@ -1,0 +1,63 @@
+- name: Install and configure nginx for static website hosting
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Create web directory
+      ansible.builtin.file:
+        path: /var/www/static-site
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+
+
+    - name: Deploy website content
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /var/www/static-site/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+
+    - name: Remove default nginx config
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload nginx
+
+    - name: Add nginx configuration
+      ansible.builtin.copy:
+        src: files/static-site-config
+        dest: /etc/nginx/sites-available/static-site-config
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Reload nginx
+
+    - name: Enable web configuration
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/static-site-config
+        dest: /etc/nginx/sites-enabled/static-site-config
+        state: link
+      notify: Reload nginx
+
+    - name: Ensure nginx is running
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: yes
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded

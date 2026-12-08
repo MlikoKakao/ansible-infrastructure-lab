@@ -1,0 +1,9 @@
+*.qcow2
+*.iso
+*.retry
+*.log
+*.pem
+.env
+.vault_pass
+inventory.ini
+__pycache__/
