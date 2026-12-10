@@ -1,0 +1,5 @@
+- name: Configure web servers
+  ansible.builtin.import_playbook: playbooks/nginx-setup.yaml
+
+- name: Configure load balancers
+  ansible.builtin.import_playbook: playbooks/haproxy-setup.yaml

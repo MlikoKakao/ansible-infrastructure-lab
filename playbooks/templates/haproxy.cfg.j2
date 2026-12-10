@@ -20,5 +20,5 @@ backend web_servers
     balance roundrobin
     option httpchk GET /
 {% for host in groups['web'] %}
-    server {{ host }} {{ hostvars[host]['ansible_host'] }}:80 check
+    server {{ host }} {{ hostvars[host]['ansible_host'] }}:{{ hostvars[host]['nginx_port'] }} check
 {% endfor %}
