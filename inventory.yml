@@ -1,0 +1,20 @@
+---
+all:
+  children:
+    web:
+      hosts:
+        web1:
+          ansible_host: 192.168.122.247
+        web2:
+          ansible_host: 192.168.122.5
+
+    db:
+      hosts:
+        db1:
+          ansible_host: 192.168.122.180
+
+    loadbalancers:
+      hosts:
+        lb-01:
+          ansible_host: 192.168.122.186
+
