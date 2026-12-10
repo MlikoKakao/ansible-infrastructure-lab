@@ -7,27 +7,24 @@
       ansible.builtin.apt:
         name: nginx
         state: present
-        update_cache: yes
+        update_cache: true 
         cache_valid_time: 3600
 
     - name: Create web directory
       ansible.builtin.file:
-        path: /var/www/static-site
+        path: "{{ nginx_document_root }}"
         state: directory
         owner: root
         group: root
         mode: '0755'
 
-
-
     - name: Deploy website content
-      ansible.builtin.copy:
-        src: files/index.html
-        dest: /var/www/static-site/index.html
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{ nginx_document_root }}/index.html"
         owner: root
         group: root
         mode: '0644'
-
 
     - name: Remove default nginx config
       ansible.builtin.file:
@@ -36,9 +33,9 @@
       notify: Reload nginx
 
     - name: Add nginx configuration
-      ansible.builtin.copy:
-        src: files/static-site-config
-        dest: /etc/nginx/sites-available/static-site-config
+      ansible.builtin.template:
+        src: files/static-site-config.j2
+        dest: "{{ nginx_site_config }}"
         owner: root
         group: root
         mode: '0644'
@@ -46,8 +43,8 @@
 
     - name: Enable web configuration
       ansible.builtin.file:
-        src: /etc/nginx/sites-available/static-site-config
-        dest: /etc/nginx/sites-enabled/static-site-config
+        src: "{{ nginx_site_config }}"
+        dest: "{{ nginx_site_enabled }}"
         state: link
       notify: Reload nginx
 
@@ -55,8 +52,14 @@
       ansible.builtin.systemd:
         name: nginx
         state: started
-        enabled: yes
+        enabled: true 
+
   handlers:
+    - name: Validate nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+      listen: Reload nginx
+
     - name: Reload nginx
       ansible.builtin.systemd:
         name: nginx

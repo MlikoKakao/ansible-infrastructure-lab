@@ -1,0 +1,10 @@
+nginx_port: 80
+nginx_document_root: /var/www/static-site
+nginx_site_name: static-site-config
+
+nginx_sites_available: /etc/nginx/sites-available
+nginx_sites_enabled: /etc/nginx/sites-enabled
+
+nginx_site_config: "{{ nginx_sites_available }}/{{ nginx_site_name }}"
+nginx_site_enabled: "{{ nginx_sites_enabled }}/{{ nginx_site_name }}"
+
