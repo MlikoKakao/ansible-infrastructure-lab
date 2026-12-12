@@ -1,5 +1,5 @@
 - name: Install and configure nginx for static website hosting
-  hosts: web
+  hosts: linux_web
   become: true
 
   tasks:

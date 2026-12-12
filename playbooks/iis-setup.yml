@@ -1,0 +1,39 @@
+- name: Set up IIS
+  hosts: windows
+  gather_facts: false
+
+  tasks:
+  - name: Install IIS
+    ansible.windows.win_feature:
+      name: Web-Server
+      state: present
+      include_management_tools: true
+    register: iis_install
+
+  - name: Reboot if required
+    ansible.windows.win_reboot:
+    when: iis_install.reboot_required
+
+  - name: Ensure IIS is running
+    ansible.windows.win_service:
+      name: W3SVC
+      state: started
+      start_mode: auto
+
+  - name: Deploy custom website
+    ansible.windows.win_template:
+      src: windows-index.html.j2
+      dest: 'C:\inetpub\wwwroot\index.html'
+
+  - name: Remove default IIS welcome page
+    ansible.windows.win_file:
+        path: 'C:\inetpub\wwwroot\iisstart.htm'
+        state: absent
+
+  - name: Verify IIS HTTP response
+    ansible.builtin.uri:
+        url: "http://{{ ansible_host }}/index.html"
+        status_code: 200
+    delegate_to: localhost
+    become: false
+    changed_when: false
