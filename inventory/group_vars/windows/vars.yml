@@ -1,0 +1,7 @@
+---
+ansible_user: Administrator
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_winrm_scheme: http
+ansible_winrm_message_encryption: always
+ansible_port: 5985

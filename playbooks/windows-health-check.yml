@@ -1,0 +1,15 @@
+---
+- name: Windows health check
+  hosts: windows
+  gather_facts: false
+
+  tasks:
+    - name: Execute health check
+      ansible.windows.win_powershell:
+        script: "{{ lookup('file', '../scripts/windows/health-check.ps1') }}"
+      register: health_check
+      changed_when: false
+
+    - name: Display results
+      ansible.builtin.debug:
+        var: health_check.output
