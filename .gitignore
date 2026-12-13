@@ -1,4 +1,5 @@
 *.qcow2
+*.tar.gz
 *.iso
 *.retry
 *.log
