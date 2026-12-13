@@ -1,5 +1,11 @@
 - name: Configure web servers
   ansible.builtin.import_playbook: playbooks/nginx-setup.yaml
 
+- name: Configure Windows
+  ansible.builtin.import_playbook: playbooks/iis-setup.yml
+
 - name: Configure load balancers
   ansible.builtin.import_playbook: playbooks/haproxy-setup.yaml
+
+- name: Health check
+  ansible.builtin.import_playbook: playbooks/health-check.yml

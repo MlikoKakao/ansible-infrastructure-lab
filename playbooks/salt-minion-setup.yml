@@ -1,0 +1,69 @@
+---
+- name: Bootstrap Salt minions
+  hosts: linux_web
+  become: true
+
+  vars:
+    salt_master_ip: 192.168.122.1
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - gnupg
+          - ca-certificates
+        state: present
+
+    - name: Create APT keyring directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: Download Salt signing key
+      ansible.builtin.get_url:
+        url: https://packages.broadcom.com/artifactory/api/security/keypair/SaltProjectKey/public
+        dest: /etc/apt/keyrings/salt-key.asc
+        mode: '0644'
+      register: salt_key
+
+    - name: Convert signing key
+      ansible.builtin.command:
+        cmd: >
+          gpg --batch --yes --dearmor
+          -o /etc/apt/keyrings/salt-archive-keyring.pgp
+          /etc/apt/keyrings/salt-key.asc
+      when: salt_key.changed
+
+    - name: Configure Salt repository
+      ansible.builtin.get_url:
+        url: https://github.com/saltstack/salt-install-guide/releases/latest/download/salt.sources
+        dest: /etc/apt/sources.list.d/salt.sources
+        mode: '0644'
+
+    - name: Install Salt minion
+      ansible.builtin.apt:
+        name: salt-minion
+        state: present
+        update_cache: true
+
+    - name: Configure Salt minion
+      ansible.builtin.copy:
+        dest: /etc/salt/minion.d/master.conf
+        content: |
+          master: {{ salt_master_ip }}
+          id: {{ inventory_hostname }}
+        mode: '0644'
+      notify: Restart Salt minion
+
+    - name: Enable and start Salt minion
+      ansible.builtin.systemd:
+        name: salt-minion
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Restart Salt minion
+      ansible.builtin.systemd:
+        name: salt-minion
+        state: restarted

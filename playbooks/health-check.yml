@@ -1,0 +1,25 @@
+---
+- name: Verify infrastructure health
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    server_urls: >-
+      {{
+        groups['web']
+        | map('extract', hostvars, 'ansible_host')
+        | map('regex_replace', '^', 'http://')
+        | list
+      }}
+
+  tasks:
+    - name: Check web server availability
+      ansible.builtin.command:
+        argv: "{{ [ansible_playbook_python, playbook_dir + '/../scripts/python/health-check.py'] + server_urls }}"
+      register: health_check
+      changed_when: false
+
+    - name: Display health check results
+      ansible.builtin.debug:
+        var: health_check.stdout_lines
