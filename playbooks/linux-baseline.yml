@@ -4,23 +4,16 @@
   gather_facts: true 
 
   tasks:
-    - name: Install curl
+    - name: Install basic Linux tools
       ansible.builtin.apt:
-        name: curl 
+        name:
+          - curl
+          - htop
+          - tree
+          - nginx
         state: present
         update_cache: true
-
-    - name: Install htop
-      ansible.builtin.apt:
-        name: htop
-        state: present
-        update_cache: true
-
-    - name: Install tree
-      ansible.builtin.apt:
-        name: tree
-        state: present
-        update_cache: true
+        cache_valid_time: 3600
 
     - name: Create /opt/automation/ dir
       ansible.builtin.file:
@@ -34,3 +27,9 @@
         content: "Hostname={{ ansible_hostname }}\n"
         dest: /opt/automation/hostname
         mode: '0644'
+
+    - name: Ensure nginx is running and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
