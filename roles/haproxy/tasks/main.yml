@@ -1,0 +1,21 @@
+- name: Install HAProxy
+  ansible.builtin.apt:
+    name: haproxy
+    state: present
+
+- name: Deploy HAProxy configuration
+  ansible.builtin.template:
+    src: templates/haproxy.cfg.j2
+    dest: "{{ haproxy_config_dest }}"
+    owner: root
+    group: root
+    mode: '0644'
+    backup: true
+    validate: /usr/sbin/haproxy -c -f %s
+  notify: Reload HAProxy
+
+- name: Ensure HAProxy is running
+  ansible.builtin.systemd:
+    name: haproxy
+    state: started
+    enabled: true

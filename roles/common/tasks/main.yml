@@ -1,0 +1,21 @@
+- name: Install basic Linux tools
+  ansible.builtin.apt:
+    name:
+      - curl
+      - htop
+      - tree
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create automation directory
+  ansible.builtin.file:
+    path: /opt/automation
+    state: directory
+    mode: '0755'
+
+- name: Write hostname
+  ansible.builtin.copy:
+    content: "Hostname={{ ansible_hostname }}\n"
+    dest: /opt/automation/hostname
+    mode: '0644'

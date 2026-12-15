@@ -1,0 +1,3 @@
+nginx_port: 80
+nginx_document_root: /var/www/static-site
+nginx_site_name: static-site-config
