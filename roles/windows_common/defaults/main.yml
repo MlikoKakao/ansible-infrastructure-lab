@@ -1,2 +1,4 @@
 ---
 # defaults file for roles/windows_common
+
+iis_root_dir: 'C:\inetpub\wwwroot'
