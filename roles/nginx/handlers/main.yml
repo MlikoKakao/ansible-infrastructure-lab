@@ -1,7 +1,7 @@
 - name: Validate nginx configuration
   ansible.builtin.command:
     cmd: nginx -t
-  change_when: false
+  changed_when: false
   listen: Reload nginx
 
 - name: Restart nginx

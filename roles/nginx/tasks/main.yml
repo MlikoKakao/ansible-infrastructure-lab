@@ -23,7 +23,7 @@
 
 - name: Add nginx configuration
   ansible.builtin.template:
-    src: files/static-site-config.j2
+    src: ../templates/static-site-config.j2
     dest: "{{ nginx_site_config }}"
     owner: root
     group: root
