@@ -20,3 +20,4 @@
   hosts: windows
   roles:
     - windows_common
+    - iis

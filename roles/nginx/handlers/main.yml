@@ -1,3 +1,9 @@
+- name: Validate nginx configuration
+  ansible.builtin.command:
+    cmd: nginx -t
+  change_when: false
+  listen: Reload nginx
+
 - name: Restart nginx
   ansible.builtin.systemd:
     name: nginx
