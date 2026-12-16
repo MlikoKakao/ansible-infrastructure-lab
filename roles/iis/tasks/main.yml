@@ -19,11 +19,11 @@
 - name: Deploy custom website
   ansible.windows.win_template:
     src: windows-index.html.j2
-    dest: 'C:\inetpub\wwwroot\index.html'
+    dest: '{{ iis_root_dir }}\index.html'
 
 - name: Remove default IIS welcome page
   ansible.windows.win_file:
-    path: 'C:\inetpub\wwwroot\iisstart.htm'
+    path: '{{ iis_root_dir }}\iisstart.htm'
     state: absent
 
 - name: Verify IIS HTTP response
