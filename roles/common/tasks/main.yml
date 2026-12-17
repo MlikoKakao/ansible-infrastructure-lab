@@ -16,6 +16,6 @@
 
 - name: Write hostname
   ansible.builtin.copy:
-    content: "Hostname={{ ansible_hostname }}\n"
+    content: "Hostname={{ ansible_facts['hostname'] }}\n"
     dest: /opt/automation/hostname
     mode: '0644'

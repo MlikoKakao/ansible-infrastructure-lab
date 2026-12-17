@@ -1,0 +1,25 @@
+- name: Disable public APT repos
+  ansible.builtin.command:
+    argv:
+      - mv
+      - "/etc/apt/sources.list.d/{{ item }}"
+      - "/etc/apt/sources.list.d/{{ item }}.bak"
+    removes: "/etc/apt/sources.list.d/{{ item }}"
+    creates: "/etc/apt/sources.list.d/{{ item }}.bak"
+  loop:
+    - ubuntu.sources
+    - salt.sources
+
+- name: Configure internal APT repository
+  ansible.builtin.template:
+    src: internal.sources.j2
+    dest: /etc/apt/sources.list.d/internal.sources
+    owner: 'root'
+    group: 'root'
+    mode: '0644'
+    backup: true
+
+- name: Refresh package index
+  ansible.builtin.apt:
+    update_cache: yes
+

@@ -1,3 +1,9 @@
+- name: Discoonect Offline machines
+  hosts: offline_linux
+  become: true
+  roles:
+    - apt_repo_client
+
 - name: Configure Linux baseline
   hosts: linux
   become: true
