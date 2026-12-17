@@ -1,0 +1,4 @@
+- name: Install 7-zip from internal repo
+  ansible.windows.win_package:
+    path: "{{ windows_repo_url }}/7z2606-x64.msi"
+    state: present
