@@ -1,6 +1,6 @@
 ---
 exclude_paths:
     - offline-collections/
-    - inventory/groups_vars/windows/vault.yml
+    - inventory/group_vars/windows/vault.yml
     - "roles/*/meta/*"
     - "roles/*/tests/*"

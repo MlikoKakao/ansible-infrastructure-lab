@@ -21,15 +21,21 @@ Repository publishing and client APT configuration are pending. Before deploying
 
 ## Set up the control node
 
-Run commands from the repository root so Ansible picks up the default inventory in [ansible.cfg](ansible.cfg). Install the pinned Ansible and Python dependencies, including `pywinrm` and `requests`. [requirements.txt](requirements.txt)
+Run commands from the repository root so Ansible picks up the default inventory in [ansible.cfg](ansible.cfg). Use Python 3.12 and install the pinned runtime dependencies, including `ansible-core`, `pywinrm`, and `requests`. [requirements.txt](requirements.txt)
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 ```
 
-The pinned Ansible distribution includes `ansible.windows`. To install the collection from the bundled archive on a control node that already has Ansible, run the following from the repository root. The archive supplies only the collection. An offline install of the Python dependencies requires locally available packages. [Offline collection](offline-collections/requirements.yml)
+Install the pinned `ansible.windows` collection separately from Ansible Galaxy. [Collection requirements](collections/requirements.yml)
+
+```sh
+ansible-galaxy collection install -r collections/requirements.yml
+```
+
+Alternatively, install the collection from the bundled archive on a control node that already has Ansible. The archive supplies only the collection. An offline install of the Python dependencies requires locally available packages. [Offline collection](offline-collections/requirements.yml)
 
 ```sh
 (
@@ -38,6 +44,33 @@ The pinned Ansible distribution includes `ansible.windows`. To install the colle
   ansible-galaxy collection install --offline -r requirements.yml
 )
 ```
+
+## Development and dependency updates
+
+For local development, install both Python requirements files in the activated virtual environment. The development dependencies include `ansible-lint`, `yamllint`, and `pytest`.
+
+```sh
+python -m pip install --require-hashes -r requirements.txt -r requirements-dev.txt
+```
+
+After installing the Ansible collection, run the same validation commands used by [CI](.github/workflows/ci.yml).
+
+```sh
+yamllint .
+ansible-lint .
+ansible-playbook site.yml --syntax-check
+python -m pytest -v
+```
+
+Maintain direct Python dependencies in [requirements.in](requirements.in) and [requirements-dev.in](requirements-dev.in). Generate the pinned requirements files with `pip-tools` using Python 3.12. Constrain the development dependencies to the runtime versions so both files can be installed together.
+
+```sh
+python -m pip install pip-tools
+pip-compile --generate-hashes requirements.in
+pip-compile --generate-hashes --constraint requirements.txt requirements-dev.in
+```
+
+To upgrade existing pins, add `--upgrade` to both compile commands and rerun validation in a fresh virtual environment. Commit the input files and generated requirements files together. When upgrading `ansible.windows`, update the online collection requirements, offline archive, offline requirements, and checksum together.
 
 ## Configure and deploy
 
