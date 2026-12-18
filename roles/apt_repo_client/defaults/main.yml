@@ -1,2 +1,2 @@
 ---
-apt_repo_url: http://192.168.122.200:8080/apt/
+apt_repo_client_url: http://192.168.122.200:8000/apt/

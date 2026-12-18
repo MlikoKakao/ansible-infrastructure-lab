@@ -25,15 +25,11 @@
         url: https://packages.broadcom.com/artifactory/api/security/keypair/SaltProjectKey/public
         dest: /etc/apt/keyrings/salt-key.asc
         mode: '0644'
-      register: salt_key
+      notify: Convert Salt signing key
 
-    - name: Convert signing key
-      ansible.builtin.command:
-        cmd: >
-          gpg --batch --yes --dearmor
-          -o /etc/apt/keyrings/salt-archive-keyring.pgp
-          /etc/apt/keyrings/salt-key.asc
-      when: salt_key.changed
+    - name: Flush handlers
+      ansible.builtin.meta: flush_handlers
+
 
     - name: Configure Salt repository
       ansible.builtin.get_url:
@@ -67,3 +63,11 @@
       ansible.builtin.systemd:
         name: salt-minion
         state: restarted
+
+    - name: Convert Salt signing key
+      ansible.builtin.command:
+        cmd: >
+          gpg --batch --yes --dearmor
+          -o /etc/apt/keyrings/salt-archive-keyring.pgp
+          /etc/apt/keyrings/salt-key.asc
+      changed_when: true
