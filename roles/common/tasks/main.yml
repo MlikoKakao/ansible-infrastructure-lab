@@ -1,3 +1,4 @@
+---
 - name: Install basic Linux tools
   ansible.builtin.apt:
     name:

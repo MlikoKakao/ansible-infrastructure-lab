@@ -1,3 +1,4 @@
+---
 - name: Discoonect Offline machines
   hosts: offline_linux
   become: true
