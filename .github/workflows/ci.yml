@@ -10,28 +10,24 @@ on:
       - main
 
 jobs:
-  yaml-lint:
+  validate:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install yamllint
-        run: pip install yamllint
+      - name: Install dependencies
+        run: pip install yamllint ansible-lint pytest requests
 
-      - name: Lint YAML files
+      - name: Lint YAML
         run: yamllint .
 
-  ansible-lint:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Install ansible-lint
-        run: pip install ansible-lint
-
-      - name: Lint ansible files
+      - name: Lint Ansible
         run: ansible-lint .
+
+      - name: Check playbook syntax
+        run: ansible-playbook site.yml --syntax-check
+
+      - name: Run unit tests
+        run: python -m pytest -v
