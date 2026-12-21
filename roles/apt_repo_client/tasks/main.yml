@@ -1,4 +1,12 @@
 ---
+- name: Deploy repository public key
+  ansible.builtin.copy:
+    src: repo-key.gpg
+    dest: /etc/apt/keyrings/repo-key.gpg
+    owner: root
+    group: root
+    mode: '0644'
+
 - name: Disable public APT repos
   ansible.builtin.command:
     argv:
