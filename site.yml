@@ -1,4 +1,11 @@
 ---
+
+- name: Setup repository for off-line machines
+  hosts: repo-01
+  become: true
+  roles:
+    - repo_server
+
 - name: Discoonect Offline machines
   hosts: offline_linux
   become: true

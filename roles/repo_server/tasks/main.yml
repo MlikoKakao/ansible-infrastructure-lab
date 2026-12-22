@@ -1,0 +1,51 @@
+---
+
+- name: Download nginx, dpkg-dev, apt-utils and GnuPG
+  ansible.builtin.apt:
+    name:
+      - nginx
+      - dpkg-dev
+      - apt-utils
+      - gnupg
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create repositories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  loop:
+    - /srv/repository/apt
+    - /srv/repository/windows/installers
+
+- name: Deploy repository configuration
+  ansible.builtin.copy:
+    src: repository.conf
+    dest: /etc/nginx/sites-available/repository
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload nginx
+
+- name: Enable repository site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/repository
+    path: /etc/nginx/sites-enabled/repository
+    state: link
+  notify: Reload nginx
+
+- name: Disable default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Enable and start nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
