@@ -1,1 +1,44 @@
 ---
+- name: Download packages
+  ansible.builtin.command:
+    argv:
+      - apt-get
+      - install
+      - --download-only
+      - -y
+      - -o
+      - Dir::Cache::archives=/srv/repository/apt
+      - nginx
+      - haproxy
+      - curl
+      - python3
+
+- name: Generate Packages
+  ansible.builtin.shell:
+    cmd: dpkg-scanpackages . /dev/null | gzip -9 > Packages.gz
+    chdir: /srv/repository/apt
+
+- name: Generate Release
+  ansible.builtin.shell:
+    cmd: apt-ftparchive release . > Release
+    chdir: /srv/repository/apt
+
+- name: InRelease exists?
+  ansible.builtin.stat:
+    path: /srv/repository/apt/InRelease
+  register: inrelease
+
+- name: Sign repository metadata
+  ansible.builtin.command:
+    argv:
+      - gpg
+      - --batch
+      - --yes
+      - --local-user
+      - "{{ apt_repo_publish_signing_key}}"
+      - --clearsign
+      - --output
+      - InRelease
+      - Release
+    chdir: /srv/repository/apt
+  when: release_result.changed or not inrelease.stat.exists

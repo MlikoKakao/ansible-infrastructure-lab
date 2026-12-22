@@ -1,7 +1,7 @@
 ---
 
 - name: Setup repository for off-line machines
-  hosts: repo-01
+  hosts: repository_servers
   become: true
   roles:
     - repo_server

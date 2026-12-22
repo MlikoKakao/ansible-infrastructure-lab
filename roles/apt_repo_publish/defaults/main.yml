@@ -1,2 +1,2 @@
 ---
-# defaults file for roles/apt_repo_publish
+apt_repo_publish_signing_key: "5D7BEEB61E87CF3852EB8C2EB0420066FCD10734"
