@@ -5,6 +5,8 @@
   become: true
   roles:
     - repo_server
+    - apt_repo_publish
+    - windows_repo_publish
 
 - name: Discoonect Offline machines
   hosts: offline_linux

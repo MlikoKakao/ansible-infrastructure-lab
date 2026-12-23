@@ -2,3 +2,5 @@
 ansible_user: sysadmin
 ansible_ssh_private_key_file: ~/.ssh/id_ed25519
 ansible_python_interpreter: /usr/bin/python3.14
+seven_zip_version: "2606"
+seven_zip_sha256: "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f"

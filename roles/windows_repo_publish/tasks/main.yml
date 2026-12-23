@@ -1,0 +1,7 @@
+---
+- name: Download 7-Zip installer
+  ansible.builtin.get_url:
+    url: "{{ windows_repo_publish_seven_zip_download_url }}"
+    dest: /srv/repository/windows/installers/
+    checksum: "sha256:{{ seven_zip_sha256 }}"
+    mode: '0644'

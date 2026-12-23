@@ -1,2 +1,34 @@
 ---
-# handlers file for roles/apt_repo_publish
+- name: Generate Packages
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      dpkg-scanpackages . /dev/null | gzip -9 > Packages.gz
+    chdir: /srv/repository/apt
+    executable: /bin/bash
+  changed_when: true
+  notify: Generate Release
+
+- name: Generate Release
+  ansible.builtin.shell:
+    cmd: apt-ftparchive release . > Release
+    chdir: /srv/repository/apt
+  changed_when: true
+  notify: Sign repository metadata
+
+- name: Sign repository metadata
+  become: false
+  ansible.builtin.command:
+    argv:
+      - gpg
+      - --batch
+      - --yes
+      - --local-user
+      - "{{ apt_repo_publish_signing_key }}"
+      - --clearsign
+      - --output
+      - InRelease
+      - Release
+    chdir: /srv/repository/apt
+    stdin: "{{ apt_repo_publish_signing_passphrase }}"
+  changed_when: true

@@ -1,8 +1,8 @@
 ---
 - name: Install 7-zip from internal repo
   ansible.windows.win_package:
-    path: "{{ windows_repo_url }}/7z{{ windows_common_seven_zip_version }}-x64.msi"
-    checksum: "{{ windows_common_seven_zip_sha256 }}"
+    path: "{{ windows_repo_url }}/7z{{ seven_zip_version }}-x64.msi"
+    checksum: "{{ seven_zip_sha256 }}"
     checksum_algorithm: sha256
     state: present
     verify_signature: true
