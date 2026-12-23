@@ -1,0 +1,19 @@
+---
+- name: Install required dependencies for PostgreSQL
+  ansible.builtin.apt:
+    name:
+      - curl
+      - ca-certificates
+      - gnupg
+      - lsb-release
+    state: present
+    update_cache: yes
+
+- name: Install PostgreSQL 16 and cron extension
+  ansible.builtin.apt:
+    name:
+      - postgresql-16
+      - postgresql-16-cron
+      - postgresql-plpython3-16
+      - python3-psycopg2
+    state: present
