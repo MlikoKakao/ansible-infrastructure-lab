@@ -7,7 +7,7 @@
       - gnupg
       - lsb-release
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Install PostgreSQL 16 and cron extension
   ansible.builtin.apt:
