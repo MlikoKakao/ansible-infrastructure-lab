@@ -37,3 +37,4 @@
   roles:
     - windows_common
     - iis
+    - windows_smb

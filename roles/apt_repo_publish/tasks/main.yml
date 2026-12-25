@@ -12,6 +12,7 @@
       - haproxy
       - curl
       - python3
+      - smbclient
   environment:
     LC_ALL: C
   register: apt_repo_publish_download

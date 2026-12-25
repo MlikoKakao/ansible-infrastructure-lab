@@ -1,0 +1,12 @@
+---
+- name: Create shared directory
+  ansible.windows.win_file:
+    path: C:\Shares\Lab
+    state: directory
+
+- name: Create SMB share
+  ansible.windows.win_share:
+    name: Lab
+    path: C:\Shares\Lab
+    full: Administrators
+    state: present

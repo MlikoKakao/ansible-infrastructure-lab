@@ -1,6 +1,6 @@
 ---
 
-- name: Download nginx, dpkg-dev, apt-utils and GnuPG
+- name: Download nginx, dpkg-dev, apt-utils and GnuPG, smbclient
   ansible.builtin.apt:
     name:
       - nginx
