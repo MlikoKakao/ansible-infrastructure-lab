@@ -17,12 +17,20 @@
   notify: Sign repository metadata
 
 - name: Sign repository metadata
-  become: false
+  become: true
+  become_user: root
+  no_log: true
   ansible.builtin.command:
     argv:
       - gpg
+      - --homedir
+      - /var/lib/apt-repo-signing/gnupg
       - --batch
       - --yes
+      - --pinentry-mode
+      - loopback
+      - --passphrase-fd
+      - '0'
       - --local-user
       - "{{ apt_repo_publish_signing_key }}"
       - --clearsign

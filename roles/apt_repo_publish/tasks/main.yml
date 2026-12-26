@@ -16,7 +16,7 @@
   environment:
     LC_ALL: C
   register: apt_repo_publish_download
-  changed_when: "'Get:' in apt_repo_publish_download.stdout"
+  changed_when: "'Get:' in apt_repo_publish_download.stdout or (apt_repo_publish_force_rebuild | default(false) | bool)"
   notify: Generate Packages
 
 - name: Finish publishing repository
