@@ -34,7 +34,7 @@ The current publishing implementation still needs the following work for reliabl
 
 - Ensure the signing user can write `InRelease`. The signing handler runs without sudo, while the repository directory is created as `root:root` with mode `0755`.
 - Configure GPG loopback pinentry and passphrase input for the non-interactive signing handler, and suppress sensitive task output.
-- Include all required packages and dependencies, including `htop` and `tree` for the Linux baseline. APT's download-only install resolves dependencies against the repository server's installed packages, so verify coverage for the offline hosts' Ubuntu release and architecture.
+- Include all required packages for the Linux baseline, including `htop` and `tree`. The publisher resolves dependencies using an empty APT package status file. Verify package coverage for the offline hosts' Ubuntu release and architecture.
 - Regenerate missing or stale metadata when an earlier publishing run failed or when no new package downloads occur.
 
 ### Windows installer repository

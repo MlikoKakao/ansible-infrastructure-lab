@@ -1,4 +1,20 @@
 ---
+- name: Create APT publisher state directory
+  ansible.builtin.file:
+    path: /var/lib/apt/ansible-lab-publisher
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Provide an empty package status for dependency resolution
+  ansible.builtin.copy:
+    content: ''
+    dest: /var/lib/apt/ansible-lab-publisher/status
+    owner: root
+    group: root
+    mode: '0644'
+
 - name: Download packages
   ansible.builtin.command:
     argv:
@@ -8,6 +24,9 @@
       - -y
       - -o
       - Dir::Cache::archives=/srv/repository/apt
+      # Include dependencies already installed on the repository server.
+      - -o
+      - Dir::State::status=/var/lib/apt/ansible-lab-publisher/status
       - nginx
       - haproxy
       - curl
