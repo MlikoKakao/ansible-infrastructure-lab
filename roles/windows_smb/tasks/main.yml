@@ -4,9 +4,33 @@
     path: C:\Shares\Lab
     state: directory
 
+- name: Create Lab user group
+  ansible.windows.win_group:
+    name: Lab
+    state: present
+
 - name: Create SMB share
   ansible.windows.win_share:
     name: Lab
     path: C:\Shares\Lab
     full: Administrators
+    change: Lab
+    state: present
+
+- name: Grant Lab folder access
+  ansible.windows.win_acl:
+    user: Lab
+    path: C:\Shares\Lab
+    type: allow
+    rights: Modify
+    state: present
+
+- name: Create user account for repo-01
+  ansible.windows.win_user:
+    name: LinuxRepo
+    password: "{{ windows_smb_linuxrepo_password }}"
+    password_never_expires: true
+    account_expires: never
+    groups: 
+      - Lab 
     state: present
